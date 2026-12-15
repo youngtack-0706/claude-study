@@ -1,6 +1,6 @@
 # DAY 02 진행 상태
 
-- 최종 갱신: 2026-12-15 16:10경 (KST)
+- 최종 갱신: 2026-12-15 16:20경 (KST)
 - 현재 모듈: 01 (STEP 01~03) — 작업 완료, 사용자 결정 대기
 - 현재 STEP: 03 재현 및 원인 분석 — 보고서 작성·검토 완료. 다음은 STEP 04 수정 계획
 - 병행 미완료: STEP 02의 `day2-baseline` 태그 (승인 대기)
@@ -19,7 +19,7 @@
 | 08 | 25~27 | 미시작 | 미요청 | — |
 | 09 | 28 | 미시작 | 미요청 | — |
 
-현재 브랜치: `main` (HEAD `b01de75`). 상세는 §5.
+현재 브랜치: `docs/day2-analysis` (문서 커밋 브랜치, `main` = `b01de75`). 상세는 §5.
 
 다음 작업: §7
 
@@ -76,7 +76,7 @@
 - 아직 하지 않은 일
   - 소스코드와 기존 테스트 코드 수정 (전혀 하지 않음)
   - 수정 계획 작성
-  - Git 태그 생성과 커밋
+  - Git 태그 생성, `main` 반영, 원격 푸시
 
 ## 2. 완료된 작업과 산출물
 
@@ -85,9 +85,9 @@
 | CLAUDE.md 작성·보완 | `CLAUDE.md` | 프로젝트 정보, 개발·테스트·문서·Git·보안 규칙, 디렉터리 구조. 커밋 `b01de75`에 포함 |
 | 코드베이스 분석 | `docs/codebase-analysis.md` | 정적 분석만 함. 내용은 [코드]/[추론]으로 구분. 커밋 `b01de75`에 포함 |
 | API 분석 | `docs/api-spec.md` | API 4개의 실제 동작, 기대 동작, 근거. 커밋 `b01de75`에 포함 |
-| Baseline 테스트 | `docs/baseline-test-report.md` | **커밋되지 않음** |
-| 결함 탐색·검토 | `docs/bug-report.md` | **커밋되지 않음** |
-| 진행 기록 | `docs/progress.md` (이 파일) | 초기 템플릿을 실제 진행 내용으로 갱신. **커밋되지 않음** |
+| Baseline 테스트 | `docs/baseline-test-report.md` | 커밋 `9198e27` (`docs/day2-analysis`) |
+| 결함 탐색·검토 | `docs/bug-report.md` | 커밋 `9198e27` (`docs/day2-analysis`) |
+| 진행 기록 | `docs/progress.md` (이 파일) | 초기 템플릿을 실제 진행 내용으로 갱신. 커밋 `9198e27`, Git 상태 갱신은 그다음 커밋 |
 
 참고: 분석 문서(`codebase-analysis.md`, `api-spec.md`)는 테스트 DB 연결 전에 쓴 정적 분석이다. 이후 실행으로 확인된 내용은 `bug-report.md`가 최신이다.
 
@@ -124,16 +124,15 @@
 | 환경 | ENV06 | 백그라운드 작업을 종료해도 Vite node 프로세스가 남는 문제가 3회 발생 | 서버 종료 후 5173 포트를 확인해 남은 PID를 종료해야 함 |
 | 확인 필요 | — | 사용자가 실제로 실행한 권한 SQL이 안내한 GRANT와 같은지 | 미확인 |
 
-## 5. 현재 Git 상태 (2026-12-15 16:10경 확인)
+## 5. 현재 Git 상태 (2026-12-15 16:20경 확인)
 
 | 항목 | 값 |
 |---|---|
-| 브랜치 | `main` |
-| HEAD | `b01de756ec05c7fbc2d04547fe3f93977b987bff` (`baseline`, 2026-12-15 14:30:06 +0900) |
-| 원격 | `origin` (GitHub). `origin/main`이 같은 커밋을 가리킴. 로컬 `main`에는 upstream 추적이 설정되어 있지 않음(`git branch -vv`) |
+| 작업 브랜치 | `docs/day2-analysis` — 사용자 요청으로 문서를 커밋할 때 `main`에서 분기 (원격에 푸시하지 않음) |
+| 문서 커밋 | `9198e27` docs: add baseline test report, bug report and progress. 그 위에 이 파일의 Git 상태를 갱신한 커밋 1개가 더 있다 (`git log --oneline -n 3`으로 확인) |
+| `main` | `b01de756ec05c7fbc2d04547fe3f93977b987bff` (`baseline`, 2026-12-15 14:30:06 +0900). 문서 커밋은 아직 `main`에 반영되지 않음 |
+| 원격 | `origin` (GitHub). `origin/main` = `b01de75`. 로컬 `main`에는 upstream 추적이 설정되어 있지 않음(`git branch -vv`) |
 | 태그 | `v0.1-baseline` → `b01de75`. **`day2-baseline` 없음** |
-| 추적 파일 변경 | 이 파일(`docs/progress.md`) 수정 |
-| 추적되지 않는 파일 | `docs/baseline-test-report.md`, `docs/bug-report.md` |
 | Git 제외 대상 (생성됨) | 루트 `.env`, `backend/.venv/`, `backend/.pytest_cache/`, `backend/__pycache__/`, `frontend/dist/`, `.playwright-mcp/` |
 
 ## 6. 승인 대기 사항
@@ -141,8 +140,10 @@
 | # | 내용 | 관련 문서 |
 |---|---|---|
 | 1 | `b01de75`에 `day2-baseline` annotated 태그를 만들고 `origin`에 푸시 | `docs/baseline-test-report.md` §7 |
-| 2 | 문서 커밋: `baseline-test-report.md`, `bug-report.md`, `progress.md` (커밋 전에 내용과 메시지를 먼저 제시) | — |
+| 2 | `docs/day2-analysis` 브랜치를 `main`에 반영할지, 원격에 푸시할지 | — |
 | 3 | `supabase/schema.sql`에 `service_role` GRANT 추가 (명세 변경) | `docs/bug-report.md` ENV04 |
+
+완료된 승인: 문서 3개 커밋 (사용자 요청, `9198e27`)
 
 사용자 결정이 필요한 사항 (`docs/bug-report.md` §1.2, §4)
 - B04: 공백 제목 규칙을 PATCH에도 적용할지
